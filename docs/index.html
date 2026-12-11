@@ -116,6 +116,10 @@
   var notesBox = document.getElementById('notesBox');
   var notesText = document.getElementById('notesText');
 
+  function arDigits(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+  }
+
   function fmtDate(iso) {
     if (!iso) return '';
     var d = new Date(iso);
@@ -123,7 +127,7 @@
     try {
       return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
     } catch (e) {
-      return d.toISOString().slice(0, 10);
+      return arDigits(d.toISOString().slice(0, 10));
     }
   }
 
@@ -137,7 +141,7 @@
         btn.href = data.apkUrl;
       }
       var parts = [];
-      if (data.versionName) parts.push('الإصدار <strong>' + data.versionName + '</strong>');
+      if (data.versionName) parts.push('الإصدار <strong>' + arDigits(data.versionName) + '</strong>');
       var date = fmtDate(data.publishedAt);
       if (date) parts.push('نُشر في ' + date);
       versionLine.innerHTML = parts.length ? parts.join(' · ') : '';
