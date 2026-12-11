@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زاد المسلم — تحميل التطبيق</title>
+<meta name="description" content="زاد المسلم: أذكار وسبحة ومكتبة كتب، تطبيق يومي بسيط يشتغل من غير إنترنت.">
+<style>
+  :root{
+    --green:#0f5132;
+    --green-soft:#16643f;
+    --gold:#c9a227;
+    --ink:#17211b;
+    --muted:#5c6b62;
+    --paper:#f7f5ef;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(circle at 50% -10%, #e8efe6 0%, var(--paper) 55%, #f1eee4 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px 40px;
+  }
+  main{
+    width:100%;
+    max-width:520px;
+    background:#fff;
+    border-radius:22px;
+    box-shadow:0 18px 48px rgba(15,81,50,.13), 0 2px 6px rgba(15,81,50,.06);
+    padding:34px 26px 28px;
+    text-align:center;
+  }
+  .mark{
+    width:82px;height:82px;margin:0 auto 18px;
+    border-radius:24px;
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-soft) 70%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(15,81,50,.22);
+  }
+  .mark svg{width:44px;height:44px}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:.2px}
+  .tagline{margin:0 auto 26px;max-width:360px;color:var(--muted);font-size:16px;line-height:1.7}
+  .download{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;
+    padding:16px 20px;
+    background:var(--green);
+    color:#fff;
+    font-size:19px;
+    font-weight:700;
+    border:0;
+    border-radius:14px;
+    text-decoration:none;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .download:hover{background:var(--green-soft);transform:translateY(-1px)}
+  .download:active{transform:translateY(0)}
+  .download svg{width:22px;height:22px;flex:0 0 auto}
+  .meta{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.9}
+  .meta strong{color:var(--ink);font-weight:600}
+  .notes{
+    margin:22px 0 0;padding:16px 18px;
+    background:#f6f8f5;border-radius:14px;
+    text-align:right;font-size:14px;line-height:1.9;color:#33453a;
+  }
+  .notes h2{font-size:14px;margin:0 0 6px;color:var(--green)}
+  .all{margin:22px 0 0;font-size:14px}
+  .all a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(15,81,50,.25);padding-bottom:1px}
+  footer{margin:26px 0 0;font-size:12px;color:#8b978f}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>
+      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/>
+      <path d="M9 7.5h6"/>
+    </svg>
+  </div>
+
+  <h1>زاد المسلم</h1>
+  <p class="tagline">أذكار وسبحة ومكتبة كتب — تطبيق يومي بسيط يشتغل من غير إنترنت.</p>
+
+  <a class="download" id="downloadBtn" href="https://github.com/tilawa-quran/zad-almuslim/releases/latest" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v11"/>
+      <path d="M7.5 10 12 14.5 16.5 10"/>
+      <path d="M4.5 19.5h15"/>
+    </svg>
+    تحميل APK
+  </a>
+
+  <p class="meta" id="versionLine">جارٍ قراءة معلومات النسخة…</p>
+
+  <section class="notes hidden" id="notesBox">
+    <h2>الجديد في هذه النسخة</h2>
+    <div id="notesText"></div>
+  </section>
+
+  <p class="all"><a id="allReleases" href="https://github.com/tilawa-quran/zad-almuslim/releases">كل الإصدارات</a></p>
+  <footer>لأجهزة أندرويد · تثبيت يدوي (اسمح بالتثبيت من مصادر غير معروفة عند الطلب)</footer>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('downloadBtn');
+  var versionLine = document.getElementById('versionLine');
+  var notesBox = document.getElementById('notesBox');
+  var notesText = document.getElementById('notesText');
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+
+  fetch('./latest.json', { cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('latest.json ' + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      if (data.apkUrl) {
+        btn.href = data.apkUrl;
+      }
+      var parts = [];
+      if (data.versionName) parts.push('الإصدار <strong>' + data.versionName + '</strong>');
+      var date = fmtDate(data.publishedAt);
+      if (date) parts.push('نُشر في ' + date);
+      versionLine.innerHTML = parts.length ? parts.join(' · ') : '';
+      if (!parts.length) versionLine.classList.add('hidden');
+      if (data.notes) {
+        notesText.textContent = data.notes;
+        notesBox.classList.remove('hidden');
+      }
+    })
+    .catch(function () {
+      versionLine.textContent = 'تعذّر تحميل معلومات النسخة — الزرار بيودّي على صفحة الإصدارات.';
+    });
+})();
+</script>
+</body>
+</html>
