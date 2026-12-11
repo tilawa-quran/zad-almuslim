@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versionName": "2.3.1",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/latest/download/zad-almuslim-2.3.1.apk",
-  "notes": "حجم أصغر بـ ٧ ميجا، خلفيات حسب وقت الصلاة، صورة لكل مناسبة وشهر هجري، عدّاد سبحة جديد بخمسة أشكال، كتب PDF تتقرا جوه التطبيق، وإصلاح خلفية الإعدادات.",
-  "publishedAt": "2026-12-11T23:18:00+02:00"
+  "versionCode": 14,
+  "versionName": "2.3.2",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/latest/download/zad-almuslim-2.3.2.apk",
+  "notes": "مكتبة كتب إسلامية مدمجة (القرآن والتفسير الميسر والصحيحان والسنن والموطأ والأربعين وحصن المسلم) وبحث جوّاها، والأذكار بقى كل ذكر في صفحة بعدّاد وانتقال تلقائي.",
+  "publishedAt": "2026-12-12T00:24:23+02:00"
 }
