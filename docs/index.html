@@ -118,9 +118,23 @@
   var notesBox = document.getElementById('notesBox');
   var notesText = document.getElementById('notesText');
   var apiSet = false;
+  var apiTag = null;
+  var info = null;
 
   // اللينك الرسمي بيتجاب من آخر إصدار على GitHub مباشرة، عشان أي نسخة قديمة
   // متخزّنة في كاش المتصفح ما تعملش لينك 404
+  function render() {
+    var d = info || {};
+    var parts = [];
+    var ver = apiTag || d.versionName;
+    if (ver) parts.push('الإصدار <strong>' + arDigits(ver) + '</strong>');
+    var date = fmtDate(d.publishedAt);
+    if (date) parts.push('نُشر في ' + date);
+    parts.push('آخر تحقق ' + fmtTime(new Date()));
+    versionLine.innerHTML = parts.join(' · ');
+    versionLine.classList.remove('hidden');
+  }
+
   fetch('https://api.github.com/repos/tilawa-quran/zad-almuslim/releases/latest', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
@@ -132,6 +146,10 @@
           apiSet = true;
           break;
         }
+      }
+      if (rel.tag_name) {
+        apiTag = String(rel.tag_name).replace(/^v/i, '');
+        render();
       }
     })
     .catch(function () {});
@@ -164,20 +182,15 @@
       return r.json();
     })
     .then(function (data) {
+      info = data;
       if (data.apkUrl && !apiSet) {
         btn.href = data.apkUrl;
       }
-      var parts = [];
-      if (data.versionName) parts.push('الإصدار <strong>' + arDigits(data.versionName) + '</strong>');
-      var date = fmtDate(data.publishedAt);
-      if (date) parts.push('نُشر في ' + date);
-      parts.push('آخر تحقق ' + fmtTime(new Date()));
-      versionLine.innerHTML = parts.length ? parts.join(' · ') : '';
-      if (!parts.length) versionLine.classList.add('hidden');
       if (data.notes) {
         notesText.textContent = data.notes;
         notesBox.classList.remove('hidden');
       }
+      render();
     })
     .catch(function () {
       versionLine.textContent = 'تعذّر تحميل معلومات النسخة — الزرار بيودّي على صفحة الإصدارات.';
