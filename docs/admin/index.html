@@ -90,8 +90,34 @@
     </div>
 
     <div class="card">
-      <h2>روابط وإعلانات</h2>
-      <p class="muted">القسم ده فاضي دلوقتي زي ما اتطلب.</p>
+      <h2>إرسال إشعار</h2>
+      <p class="muted small">الرسالة بتتسجل الأول في قاعدة البيانات وبعدين تتشحن للموبايل. الحالة بتظهر تحت أول ما تتبعت.</p>
+      <div class="compose">
+        <label for="msg-target">المستلم</label>
+        <select id="msg-target">
+          <option value="all">كل المستخدمين</option>
+        </select>
+        <label for="msg-title">العنوان</label>
+        <input id="msg-title" type="text" maxlength="60" placeholder="مثال: تحديث جديد للتطبيق" />
+        <label for="msg-body">نص الرسالة</label>
+        <textarea id="msg-body" rows="3" maxlength="300" placeholder="اكتب الرسالة اللي هتوصل على الموبايل"></textarea>
+        <button id="msg-send" class="primary">إرسال الإشعار</button>
+        <p id="msg-error" class="error" hidden></p>
+        <p id="msg-ok" class="ok-text" hidden></p>
+      </div>
+      <h3>الرسائل المرسلة</h3>
+      <table id="messages">
+        <thead>
+          <tr>
+            <th>الوقت</th>
+            <th>المستلم</th>
+            <th>العنوان</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="messages-body"></tbody>
+      </table>
+      <p class="muted small">مفيش أي مفتاح إرسال في الصفحة دي. الصفحة بتسجل الطلب بس، والإرسال بيحصل من مكان آمن.</p>
     </div>
   </section>
 </main>
