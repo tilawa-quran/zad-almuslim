@@ -117,6 +117,24 @@
   var versionLine = document.getElementById('versionLine');
   var notesBox = document.getElementById('notesBox');
   var notesText = document.getElementById('notesText');
+  var apiSet = false;
+
+  // اللينك الرسمي بيتجاب من آخر إصدار على GitHub مباشرة، عشان أي نسخة قديمة
+  // متخزّنة في كاش المتصفح ما تعملش لينك 404
+  fetch('https://api.github.com/repos/tilawa-quran/zad-almuslim/releases/latest', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      for (var i = 0; i < rel.assets.length; i++) {
+        var a = rel.assets[i];
+        if (a && /\.apk$/i.test(a.name) && a.browser_download_url) {
+          btn.href = a.browser_download_url;
+          apiSet = true;
+          break;
+        }
+      }
+    })
+    .catch(function () {});
 
   function arDigits(v) {
     return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
@@ -146,7 +164,7 @@
       return r.json();
     })
     .then(function (data) {
-      if (data.apkUrl) {
+      if (data.apkUrl && !apiSet) {
         btn.href = data.apkUrl;
       }
       var parts = [];
