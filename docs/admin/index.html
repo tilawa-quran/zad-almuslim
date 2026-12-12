@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة تحكم زاد المسلم</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>لوحة تحكم زاد المسلم</span>
+  </div>
+  <div class="who" id="who"></div>
+</header>
+
+<main>
+  <!-- 1) تسجيل الدخول -->
+  <section id="gate" class="card center">
+    <h1>الدخول للوحة التحكم</h1>
+    <p class="muted">الدخول بحساب جوجل بس. مفيش كلمة سر هنا.</p>
+    <button id="google-signin" class="primary">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.8l7.8 6.1C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.8c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.7-10.3 6.7-17.5z"/><path fill="#FBBC05" d="M10.4 28.1a14.6 14.6 0 0 1 0-8.2l-7.8-6.1a24 24 0 0 0 0 20.4l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.4-2 15.2-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.6 2.4-6.4 0-11.7-3.9-13.6-9.3l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
+      <span>الدخول بحساب جوجل</span>
+    </button>
+    <p id="gate-error" class="error" hidden></p>
+  </section>
+
+  <!-- 2) مش مصرح -->
+  <section id="denied" class="card center" hidden>
+    <h1>مش مصرح</h1>
+    <p class="muted">الحساب اللي دخلت بيه مش من ضمن إدارة التطبيق.</p>
+    <p class="uid">معرّف حسابك: <code id="denied-uid"></code>
+      <button id="copy-uid" class="ghost small-btn">انسخ</button>
+    </p>
+    <p class="muted small">لو المفروض إنك أدمن، ابعت المعرّف ده للمسؤول عشان يضيفه من الكونسول.</p>
+    <button id="signout-denied" class="ghost">خروج</button>
+  </section>
+
+  <!-- 3) اللوحة -->
+  <section id="dash" hidden>
+    <div class="stats">
+      <div class="stat"><span class="label">كل المستخدمين</span><span class="value" id="stat-users">—</span></div>
+      <div class="stat"><span class="label">نشطين في آخر ٧ أيام</span><span class="value" id="stat-active">—</span></div>
+      <div class="stat"><span class="label">محظورين</span><span class="value" id="stat-banned">—</span></div>
+      <div class="stat"><span class="label">ظاهرين في البحث</span><span class="value" id="stat-public">—</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row space">
+        <h2>المستخدمون</h2>
+        <div class="row gap">
+          <input id="filter" type="search" placeholder="دوّر باسم المستخدم أو الاسم" />
+          <button id="refresh" class="ghost">تحديث</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="users">
+          <thead>
+            <tr>
+              <th>اسم المستخدم</th>
+              <th>الاسم</th>
+              <th>النوع</th>
+              <th>الأفاتار</th>
+              <th>المستوى</th>
+              <th>مهام خلّصها</th>
+              <th>تقدم النهاردة</th>
+              <th>آخر ظهور</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+      <p id="dash-error" class="error" hidden></p>
+      <p class="muted small">مفيش أي إيميل أو بيانات شخصية معروضة هنا — الاسم واسم المستخدم والنوع والتقدم بس.</p>
+    </div>
+
+    <div class="card">
+      <h2>روابط وإعلانات</h2>
+      <p class="muted">القسم ده فاضي دلوقتي زي ما اتطلب.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
