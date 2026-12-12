@@ -1,7 +1,7 @@
 {
-  "versionCode": 17,
-  "versionName": "2.4.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/latest/download/zad-almuslim-2.4.0.apk",
-  "notes": "حساب شخصي بكلمة سر مشفّرة · ٥ مهمات و٥ ألقاب · ورد قرآن يومي بصفحة تتغير كل يوم · تنبيه ورد ٨ مساءً",
-  "publishedAt": "2026-12-12T06:12:06+02:00"
+  "versionCode": 18,
+  "versionName": "2.4.1",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/latest/download/zad-almuslim-2.4.1.apk",
+  "notes": "زرار الرئيسية بقى يوصلك للرئيسية من أي شاشة · مفتاح تشغيل وإيقاف تنبيه ورد القرآن في الإعدادات · إصلاحات صغيرة",
+  "publishedAt": "2026-12-12T06:41:41+02:00"
 }
