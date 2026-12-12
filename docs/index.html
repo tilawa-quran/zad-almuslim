@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>زاد المسلم — تحميل التطبيق</title>
 <meta name="description" content="زاد المسلم: أذكار وسبحة ومكتبة كتب، تطبيق يومي بسيط يشتغل من غير إنترنت.">
 <style>
@@ -131,7 +133,14 @@
     }
   }
 
-  fetch('./latest.json', { cache: 'no-store' })
+  function fmtTime(d) {
+    var h = d.getHours(), m = d.getMinutes();
+    var ampm = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return arDigits(h12 + ':' + (m < 10 ? '0' + m : m)) + ' ' + ampm;
+  }
+
+  fetch('./latest.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) {
       if (!r.ok) throw new Error('latest.json ' + r.status);
       return r.json();
@@ -144,6 +153,7 @@
       if (data.versionName) parts.push('الإصدار <strong>' + arDigits(data.versionName) + '</strong>');
       var date = fmtDate(data.publishedAt);
       if (date) parts.push('نُشر في ' + date);
+      parts.push('آخر تحقق ' + fmtTime(new Date()));
       versionLine.innerHTML = parts.length ? parts.join(' · ') : '';
       if (!parts.length) versionLine.classList.add('hidden');
       if (data.notes) {
