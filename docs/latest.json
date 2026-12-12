@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "2.5.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.5.0/zad-almuslim-2.5.0.apk",
-  "notes": "إشعارات فورية من الإدارة توصلك والتطبيق مقفول، وطلب إذن الإشعارات بقى في شاشة البداية. ومعاها كل إصلاحات الأذان: التسجيلات الكاملة، مسجد عبد الباعث الفقي، والأذان مش بيتقطع."
+  "versionCode": 23,
+  "versionName": "2.6.0",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.6.0/zad-almuslim-2.6.0.apk",
+  "notes": "نسخة أخف ٢.٥ ميجا: صوت الأذان بجودة أوفر وأصغر. إشعارات الإدارة، والقرآن والأذكار والأحاديث والأذان شغالين أوفلاين."
 }
