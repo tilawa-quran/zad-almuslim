@@ -1,0 +1,317 @@
+{
+ "updated": "2026-12-12",
+ "count": 31,
+ "totalBytes": 1187807465,
+ "books": [
+  {
+   "id": "qudsi",
+   "title": "الأحاديث القدسية الأربعينية",
+   "author": "ملا علي القاري",
+   "bytes": 1462830,
+   "pages": 103,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/qudsi.pdf",
+   "source": "https://archive.org/details/56559-foulabook.com"
+  },
+  {
+   "id": "kalim_tayyib",
+   "title": "الكلم الطيب",
+   "author": "",
+   "bytes": 1526629,
+   "pages": 104,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/kalim_tayyib.pdf",
+   "source": "https://archive.org/details/alkalim_attayeb"
+  },
+  {
+   "id": "omdat_fiqh",
+   "title": "عمدة الفقه",
+   "author": "ت أحمد عزوز",
+   "bytes": 2898842,
+   "pages": 176,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/omdat_fiqh.pdf",
+   "source": "https://archive.org/details/KitabOmdahAlFiqhLlImamIbnQudamahAlMaqdsy"
+  },
+  {
+   "id": "nawawi40",
+   "title": "الأربعين النووية (نسخة مصوّرة)",
+   "author": "",
+   "bytes": 3054819,
+   "pages": 42,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/nawawi40.pdf",
+   "source": "https://archive.org/details/20210807"
+  },
+  {
+   "id": "hisn_muslim",
+   "title": "حصن المسلم",
+   "author": "ط42",
+   "bytes": 3508091,
+   "pages": 165,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/hisn_muslim.pdf",
+   "source": "https://archive.org/details/a1544n"
+  },
+  {
+   "id": "wabil_sayyib",
+   "title": "الوابل الصيب",
+   "author": "",
+   "bytes": 4957382,
+   "pages": 292,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/wabil_sayyib.pdf",
+   "source": "https://archive.org/details/alwabil-asshayyib"
+  },
+  {
+   "id": "fusul_sira",
+   "title": "الفصول في سيرة الرسول",
+   "author": "ت سيد رجب",
+   "bytes": 6793918,
+   "pages": 260,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/fusul_sira.pdf",
+   "source": "https://archive.org/details/a1332n"
+  },
+  {
+   "id": "bulugh_maram",
+   "title": "بلوغ المرام",
+   "author": "",
+   "bytes": 8401406,
+   "pages": 399,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/bulugh_maram.pdf",
+   "source": "https://archive.org/details/bensaoud_gmail_20170329_2301"
+  },
+  {
+   "id": "muwatta",
+   "title": "موطأ مالك",
+   "author": "",
+   "bytes": 10042787,
+   "pages": 410,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/muwatta.pdf",
+   "source": "https://archive.org/details/FP98768"
+  },
+  {
+   "id": "zuhd_ibn_mubarak",
+   "title": "الزهد والرقائق لابن المبارك",
+   "author": "ت الأعظمي",
+   "bytes": 10284500,
+   "pages": 590,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/zuhd_ibn_mubarak.pdf",
+   "source": "https://archive.org/details/zhdrqmobarak"
+  },
+  {
+   "id": "minhaj_muslim",
+   "title": "منهاج المسلم",
+   "author": "الجزائري",
+   "bytes": 11364605,
+   "pages": 448,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/minhaj_muslim.pdf",
+   "source": "https://archive.org/details/minhaj-al-moslim"
+  },
+  {
+   "id": "adhkar_nawawi",
+   "title": "الأذكار للنووي",
+   "author": "",
+   "bytes": 14574249,
+   "pages": 736,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/adhkar_nawawi.pdf",
+   "source": "https://archive.org/details/20231203_20231203_1741"
+  },
+  {
+   "id": "riyad_salihin",
+   "title": "رياض الصالحين (نسخة محققة)",
+   "author": "",
+   "bytes": 15770224,
+   "pages": 712,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/riyad_salihin.pdf",
+   "source": "https://archive.org/details/rsnawwy"
+  },
+  {
+   "id": "fiqh_sunna",
+   "title": "فقه السنة",
+   "author": "السيد سابق، دار الفكر",
+   "bytes": 18302849,
+   "pages": 1626,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/fiqh_sunna.pdf",
+   "source": "https://archive.org/details/20191127_20191127_1317"
+  },
+  {
+   "id": "tafsir_muyassar",
+   "title": "التفسير الميسر",
+   "author": "ط5",
+   "bytes": 25092243,
+   "pages": 629,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/tafsir_muyassar.pdf",
+   "source": "https://archive.org/details/a912n"
+  },
+  {
+   "id": "jalalayn",
+   "title": "تفسير الجلالين",
+   "author": "دار الحديث",
+   "bytes": 32642946,
+   "pages": 835,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/jalalayn.pdf",
+   "source": "https://archive.org/details/20200101_20200101_0449"
+  },
+  {
+   "id": "targhib",
+   "title": "صحيح الترغيب والترهيب (3 أجزاء مدموجة)",
+   "author": "",
+   "bytes": 32672202,
+   "pages": 2351,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/targhib.pdf",
+   "source": "https://archive.org/details/strgheb"
+  },
+  {
+   "id": "raheeq_makhtum",
+   "title": "الرحيق المختوم",
+   "author": "",
+   "bytes": 32718955,
+   "pages": 424,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/raheeq_makhtum.pdf",
+   "source": "https://archive.org/details/raheeq_maq"
+  },
+  {
+   "id": "muslim",
+   "title": "صحيح مسلم",
+   "author": "",
+   "bytes": 38669981,
+   "pages": 1473,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/muslim.pdf",
+   "source": "https://archive.org/details/SahihMuslimKarmi"
+  },
+  {
+   "id": "madarij",
+   "title": "مدارج السالكين (3 أجزاء مدموجة)",
+   "author": "",
+   "bytes": 41155344,
+   "pages": 1828,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/madarij.pdf",
+   "source": "https://archive.org/details/madsal"
+  },
+  {
+   "id": "ibnmajah",
+   "title": "سنن ابن ماجه",
+   "author": "ت عبد الباقي",
+   "bytes": 43858334,
+   "pages": 1568,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/ibnmajah.pdf",
+   "source": "https://archive.org/details/ozkorallh_20181026_2223"
+  },
+  {
+   "id": "saadi",
+   "title": "تفسير السعدي",
+   "author": "دار السلام",
+   "bytes": 45040094,
+   "pages": 1150,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/saadi.pdf",
+   "source": "https://archive.org/details/ar_tafseer_of_alsedi"
+  },
+  {
+   "id": "bukhari",
+   "title": "صحيح البخاري",
+   "author": "",
+   "bytes": 45304371,
+   "pages": 1944,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/bukhari.pdf",
+   "source": "https://archive.org/details/Bukhari_201707"
+  },
+  {
+   "id": "abu_dawud",
+   "title": "سنن أبي داود ومعالم السنن (5 أجزاء مدموجة)",
+   "author": "",
+   "bytes": 45958901,
+   "pages": 2587,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/abu_dawud.pdf",
+   "source": "https://archive.org/details/sunn_abu_dawood_malim_sunn"
+  },
+  {
+   "id": "tirmidhi",
+   "title": "سنن الترمذي",
+   "author": "ط الحلبي",
+   "bytes": 46224071,
+   "pages": 3343,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/tirmidhi.pdf",
+   "source": "https://archive.org/details/SunanTirmithiHalabi"
+  },
+  {
+   "id": "sifat_safwa",
+   "title": "صفة الصفوة (مجلدين مدموجين)",
+   "author": "",
+   "bytes": 71444172,
+   "pages": 940,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/sifat_safwa.pdf",
+   "source": "https://archive.org/details/AAlexandrina-139498"
+  },
+  {
+   "id": "baghawi",
+   "title": "معالم التنزيل",
+   "author": "البغوي، دار طيبة",
+   "bytes": 81382579,
+   "pages": 3430,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/baghawi.pdf",
+   "source": "https://archive.org/details/20191231_20191231_1450"
+  },
+  {
+   "id": "rawd_murbi",
+   "title": "الروض المربع",
+   "author": "ت الطيار (9 أجزاء مدموجة)",
+   "bytes": 84687077,
+   "pages": 5254,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/rawd_murbi.pdf",
+   "source": "https://archive.org/details/alrawdtayar"
+  },
+  {
+   "id": "nasai_scan",
+   "title": "سنن النسائي (9 أجزاء مدموجة، نسخة مصوّرة)",
+   "author": "",
+   "bytes": 101534936,
+   "pages": 5259,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/nasai_scan.pdf",
+   "source": "https://archive.org/details/144381"
+  },
+  {
+   "id": "quran_madinah",
+   "title": "مصحف المدينة (نسخة الملك فهد)",
+   "author": "",
+   "bytes": 107026996,
+   "pages": 624,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/quran_madinah.pdf",
+   "source": "https://archive.org/details/MUSHAF-QURAN-ALMADEENAH-HAFS-PDF"
+  },
+  {
+   "id": "bidaya_nihaya",
+   "title": "البداية والنهاية",
+   "author": "ابن كثير، ط المعارف (15 جزء مدموجة)",
+   "bytes": 199451132,
+   "pages": 5806,
+   "kind": "pdf",
+   "url": "https://github.com/tilawa-quran/zad-almuslim/releases/download/books-v1/bidaya_nihaya.pdf",
+   "source": "https://archive.org/details/1150176"
+  }
+ ]
+}
