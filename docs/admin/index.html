@@ -16,6 +16,19 @@
 </header>
 
 <main>
+  <!-- كود الحساب: يظهر بعد الدخول بحساب جوجل، في حالة الأدمن وفي حالة عدم التصريح -->
+  <section id="code-card" class="card code-card" hidden>
+    <div class="row space">
+      <div>
+        <div class="muted">كود حسابك (ابعته للمسؤول عشان يفعّل لوحة التحكم)</div>
+        <div id="code-status" class="pill hidden-profile">—</div>
+      </div>
+      <button id="copy-code" class="primary">انسخ الكود</button>
+    </div>
+    <div id="code-value" class="code-value" dir="ltr"></div>
+    <p class="muted small">اضغط مطوّل على الكود أو اضغط «انسخ الكود» ثم ابعته.</p>
+  </section>
+
   <!-- 1) تسجيل الدخول -->
   <section id="gate" class="card center">
     <h1>الدخول للوحة التحكم</h1>
@@ -31,9 +44,7 @@
   <section id="denied" class="card center" hidden>
     <h1>مش مصرح</h1>
     <p class="muted">الحساب اللي دخلت بيه مش من ضمن إدارة التطبيق.</p>
-    <p class="uid">معرّف حسابك: <code id="denied-uid"></code>
-      <button id="copy-uid" class="ghost small-btn">انسخ</button>
-    </p>
+    <p class="muted small">كودك ظاهر فوق في الصندوق الكبير — ابعته للمسؤول عشان يضيفك.</p>
     <p class="muted small">لو المفروض إنك أدمن، ابعت المعرّف ده للمسؤول عشان يضيفه من الكونسول.</p>
     <button id="signout-denied" class="ghost">خروج</button>
   </section>
