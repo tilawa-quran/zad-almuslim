@@ -1,7 +1,6 @@
 {
-  "versionCode": 20,
-  "versionName": "2.4.3",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/latest/download/zad-almuslim-2.4.3.apk",
-  "notes": "مكتبة كتب أونلاين ٣١ كتاب بحجمها وتنزيل من جوّه التطبيق · قارئ كتب بالصفحات والتكبير · صور رمزية للحساب · أسماء مستخدمين إنجليزية وفريدة · أيقونات للمهام",
-  "publishedAt": "2026-12-12T08:17:47+02:00"
+  "versionCode": 21,
+  "versionName": "2.4.4",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.4.4/zad-almuslim-2.4.4.apk",
+  "notes": "إصلاح صوت الأذان: التسجيلات الست الناقصة بقت كاملة، وإضافة مسجد عبد الباعث الفقي، والأذان مش بيتقطع لو التطبيق اتقفل. تحسينات في المكتبة وتنزيل الكتب."
 }
