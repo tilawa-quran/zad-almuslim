@@ -125,3 +125,15 @@ tr.me { background: #fbf6e4; }
 }
 .pill.admin { background: #e8f3ee; color: var(--green); font-weight: 700; }
 .pill.notadmin { background: #fdeceb; color: var(--danger); font-weight: 700; }
+
+/* --- notifications compose --- */
+.compose { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 20px; }
+.compose label { font-size: 13px; color: var(--muted); }
+.compose input, .compose textarea, .compose select {
+  width: 100%; padding: 9px 11px; border: 1px solid #d9d4c6; border-radius: 10px;
+  font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+}
+.compose textarea { resize: vertical; min-height: 74px; }
+.compose button { align-self: flex-start; margin-top: 4px; }
+.pill.danger { background: #fdeceb; color: var(--danger); }
+.ok-text { color: var(--green); font-size: 13px; }
