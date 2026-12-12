@@ -7,7 +7,8 @@ import {
   getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, updateDoc,
+  addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, onSnapshot,
+  orderBy, query, serverTimestamp, updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp(firebaseConfig);
@@ -130,6 +131,8 @@ onAuthStateChanged(auth, async (user) => {
     showAccountCode(user.uid, true);
     show("dash");
     await loadUsers();
+    refreshTargets();
+    watchMessages();
   } catch (error) {
     adminDoc = null;
     showAccountCode(user.uid, false);
@@ -271,3 +274,147 @@ $("filter").addEventListener("input", (event) => {
 });
 
 $("refresh").addEventListener("click", loadUsers);
+
+
+// ---------------------------------------------------------------- notifications
+// The page never sends a push itself: it records a message document, and the trusted sender
+// picks it up, sends it through FCM and writes the state back here.
+
+const STATUS_LABEL = { pending: "قيد الإرسال", sent: "اتبعت", failed: "فشل" };
+let messagesUnsub = null;
+
+function refreshTargets() {
+  const select = $("msg-target");
+  if (!select) return;
+  const current = select.value;
+  select.textContent = "";
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "كل المستخدمين";
+  select.appendChild(all);
+  users
+    .slice()
+    .sort((a, b) => (a.username || "").localeCompare(b.username || ""))
+    .forEach((user) => {
+      const option = document.createElement("option");
+      option.value = user.uid;
+      option.textContent = user.username ? "@" + user.username : user.uid.slice(0, 8);
+      select.appendChild(option);
+    });
+  if ([...select.options].some((o) => o.value === current)) select.value = current;
+}
+
+function targetLabel(message) {
+  if (message.target === "all") return "كل المستخدمين";
+  return message.targetLabel || (message.targetUid || "").slice(0, 8) || "—";
+}
+
+function renderMessages(rows) {
+  const body = $("messages-body");
+  if (!body) return;
+  body.textContent = "";
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 4;
+    td.className = "muted";
+    td.textContent = "مفيش رسائل لسه.";
+    tr.appendChild(td);
+    body.appendChild(tr);
+    return;
+  }
+  rows.forEach((message) => {
+    const tr = document.createElement("tr");
+
+    const timeTd = document.createElement("td");
+    timeTd.textContent = fmtDate(message.createdAt);
+    tr.appendChild(timeTd);
+
+    const targetTd = document.createElement("td");
+    targetTd.textContent = targetLabel(message);
+    tr.appendChild(targetTd);
+
+    const titleTd = document.createElement("td");
+    titleTd.textContent = message.title || "—";
+    tr.appendChild(titleTd);
+
+    const statusTd = document.createElement("td");
+    const pill = document.createElement("span");
+    const state = message.status || "pending";
+    pill.className = "pill " + (state === "sent" ? "ok" : state === "failed" ? "danger" : "hidden-profile");
+    pill.textContent = STATUS_LABEL[state] || state;
+    statusTd.appendChild(pill);
+    if (state === "failed" && message.error) {
+      const reason = document.createElement("div");
+      reason.className = "muted small";
+      reason.textContent = message.error;
+      statusTd.appendChild(reason);
+    }
+    tr.appendChild(statusTd);
+
+    body.appendChild(tr);
+  });
+}
+
+function watchMessages() {
+  if (messagesUnsub) return;
+  const messagesQuery = query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(20));
+  messagesUnsub = onSnapshot(
+    messagesQuery,
+    (snapshot) => renderMessages(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    (error) => {
+      const body = $("messages-body");
+      if (!body) return;
+      body.textContent = "";
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 4;
+      td.className = "error";
+      td.textContent = "مش قادر أقرا الرسائل: " + (error.code || error.message);
+      tr.appendChild(td);
+      body.appendChild(tr);
+    },
+  );
+}
+
+async function sendMessage() {
+  const errorBox = $("msg-error");
+  const okBox = $("msg-ok");
+  errorBox.hidden = true;
+  okBox.hidden = true;
+  const target = $("msg-target").value;
+  const title = $("msg-title").value.trim();
+  const body = $("msg-body").value.trim();
+  if (!title || !body) {
+    errorBox.textContent = "العنوان والنص مطلوبين.";
+    errorBox.hidden = false;
+    return;
+  }
+  const button = $("msg-send");
+  button.disabled = true;
+  try {
+    const user = users.find((u) => u.uid === target);
+    await addDoc(collection(db, "messages"), {
+      target: target === "all" ? "all" : "user",
+      targetUid: target === "all" ? "" : target,
+      targetLabel: target === "all" ? "" : (user && user.username ? "@" + user.username : ""),
+      title,
+      body,
+      status: "pending",
+      createdAt: serverTimestamp(),
+      createdBy: (auth.currentUser || {}).uid || "",
+    });
+    $("msg-title").value = "";
+    $("msg-body").value = "";
+    okBox.textContent = "الرسالة اتسجلت وطالعة في القائمة تحت بحالة «قيد الإرسال».";
+    okBox.hidden = false;
+  } catch (error) {
+    errorBox.textContent = "مش قادر أسجل الرسالة: " + (error.code || error.message);
+    errorBox.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+const sendButton = $("msg-send");
+if (sendButton) sendButton.addEventListener("click", sendMessage);
