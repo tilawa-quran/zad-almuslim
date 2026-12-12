@@ -1,0 +1,252 @@
+// Admin dashboard for زاد المسلم.
+// Identity: Google sign-in only. Authority: the admins/{uid} document in Firestore — the page
+// never holds an email list or a key, and the security rules enforce the same check server-side.
+import { firebaseConfig } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, updateDoc,
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = (id) => document.getElementById(id);
+const gate = $("gate");
+const denied = $("denied");
+const dash = $("dash");
+
+let adminDoc = null;   // { uid, username }
+let users = [];
+let filterText = "";
+
+const GENDER_LABEL = { male: "ذكر", female: "أنثى" };
+
+function show(section) {
+  gate.hidden = section !== "gate";
+  denied.hidden = section !== "denied";
+  dash.hidden = section !== "dash";
+}
+
+function fmtDate(value) {
+  if (!value) return "—";
+  let date = null;
+  if (typeof value === "number") date = new Date(value);
+  else if (typeof value === "string") date = new Date(value);
+  else if (value && typeof value.toDate === "function") date = value.toDate();
+  if (!date || isNaN(date.getTime())) return "—";
+  return date.toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" });
+}
+
+function lastSeenMillis(value) {
+  if (!value) return 0;
+  if (typeof value === "number") return value;
+  if (typeof value === "string") return new Date(value).getTime() || 0;
+  if (typeof value.toMillis === "function") return value.toMillis();
+  if (typeof value.seconds === "number") return value.seconds * 1000;
+  return 0;
+}
+
+$("google-signin").addEventListener("click", async () => {
+  $("gate-error").hidden = true;
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    $("gate-error").textContent = "مش قادر أدخل بحساب جوجل: " + (error.code || error.message);
+    $("gate-error").hidden = false;
+  }
+});
+
+$("signout-denied").addEventListener("click", () => signOut(auth));
+
+$("copy-uid").addEventListener("click", async () => {
+  const uid = $("denied-uid").textContent || "";
+  if (!uid) return;
+  try {
+    await navigator.clipboard.writeText(uid);
+    $("copy-uid").textContent = "اتنسخ";
+  } catch (error) {
+    // Older browsers: select the text so the user can copy it by hand.
+    const range = document.createRange();
+    range.selectNodeContents($("denied-uid"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $("copy-uid").textContent = "حدد وانسخ";
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    adminDoc = null;
+    $("who").textContent = "";
+    show("gate");
+    return;
+  }
+  $("who").textContent = user.displayName || "";
+  try {
+    const snapshot = await getDoc(doc(db, "admins", user.uid));
+    if (!snapshot.exists()) {
+      adminDoc = null;
+      $("denied-uid").textContent = user.uid;
+      show("denied");
+      return;
+    }
+    adminDoc = { uid: user.uid, ...snapshot.data() };
+    // The admin's app account is optional: without a username the page still works.
+    if (!adminDoc.username) {
+      try {
+        const own = await getDoc(doc(db, "users", user.uid));
+        if (own.exists() && own.data().username) adminDoc.username = own.data().username;
+      } catch (error) {
+        // nothing to do: the dashboard simply shows no highlighted row
+      }
+    }
+    show("dash");
+    await loadUsers();
+  } catch (error) {
+    adminDoc = null;
+    $("denied-uid").textContent = user.uid;
+    show("denied");
+  }
+});
+
+async function loadUsers() {
+  const errorBox = $("dash-error");
+  errorBox.hidden = true;
+  try {
+    const snapshot = await getDocs(collection(db, "users"));
+    users = snapshot.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    renderStats();
+    renderRows();
+  } catch (error) {
+    errorBox.textContent = "مش قادر أقرا المستخدمين: " + (error.code || error.message);
+    errorBox.hidden = false;
+  }
+}
+
+function renderStats() {
+  const now = Date.now();
+  const week = 7 * 24 * 60 * 60 * 1000;
+  $("stat-users").textContent = users.length;
+  $("stat-active").textContent = users.filter((u) => now - lastSeenMillis(u.lastSeen) <= week && lastSeenMillis(u.lastSeen) > 0).length;
+  $("stat-banned").textContent = users.filter((u) => u.banned === true).length;
+  $("stat-public").textContent = users.filter((u) => u.public === true).length;
+}
+
+function renderRows() {
+  const body = $("users-body");
+  body.innerHTML = "";
+  const needle = filterText.trim().toLowerCase();
+  const rows = users
+    .filter((u) => !needle ||
+      (u.username || "").toLowerCase().includes(needle) ||
+      (u.displayName || "").toLowerCase().includes(needle))
+    .sort((a, b) => lastSeenMillis(b.lastSeen) - lastSeenMillis(a.lastSeen));
+
+  for (const user of rows) {
+    const tr = document.createElement("tr");
+    const isAdminUser = adminDoc && adminDoc.username && adminDoc.username === user.username;
+    if (isAdminUser) tr.className = "me";
+
+    const cells = [
+      "@" + (user.username || "—"),
+      user.displayName || "—",
+      GENDER_LABEL[user.gender] || "—",
+      user.avatarId || "—",
+      user.rank || "—",
+      String(user.completedMissions ?? 0),
+      String(user.todayProgress ?? 0),
+      fmtDate(user.lastSeen),
+    ];
+    for (const value of cells) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    }
+
+    const stateTd = document.createElement("td");
+    const pill = document.createElement("span");
+    if (user.banned === true) {
+      pill.className = "pill banned";
+      pill.textContent = "محظور";
+    } else {
+      pill.className = "pill ok";
+      pill.textContent = "نشط";
+    }
+    stateTd.appendChild(pill);
+    if (user.public !== true) {
+      const hiddenPill = document.createElement("span");
+      hiddenPill.className = "pill hidden-profile";
+      hiddenPill.textContent = "مخفي من البحث";
+      stateTd.appendChild(document.createTextNode(" "));
+      stateTd.appendChild(hiddenPill);
+    }
+    tr.appendChild(stateTd);
+
+    const actionTd = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const banButton = document.createElement("button");
+    banButton.className = "ghost";
+    banButton.textContent = user.banned === true ? "إلغاء الحظر" : "حظر";
+    banButton.addEventListener("click", () => setBanned(user, user.banned !== true));
+    actions.appendChild(banButton);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "مسح";
+    deleteButton.addEventListener("click", () => removeUser(user));
+    actions.appendChild(deleteButton);
+
+    actionTd.appendChild(actions);
+    tr.appendChild(actionTd);
+    body.appendChild(tr);
+  }
+}
+
+async function setBanned(user, banned) {
+  const errorBox = $("dash-error");
+  errorBox.hidden = true;
+  try {
+    await updateDoc(doc(db, "users", user.uid), { banned });
+    user.banned = banned;
+    renderStats();
+    renderRows();
+  } catch (error) {
+    errorBox.textContent = "مش قادر أغيّر حالة المستخدم: " + (error.code || error.message);
+    errorBox.hidden = false;
+  }
+}
+
+async function removeUser(user) {
+  const sure = window.confirm("مسح بيانات حساب @" + user.username + " من قاعدة البيانات؟ الخطوة دي مش بترجع.");
+  if (!sure) return;
+  const errorBox = $("dash-error");
+  errorBox.hidden = true;
+  try {
+    if (user.username) {
+      await deleteDoc(doc(db, "usernames", user.username));
+    }
+    await deleteDoc(doc(db, "users", user.uid));
+    users = users.filter((u) => u.uid !== user.uid);
+    renderStats();
+    renderRows();
+  } catch (error) {
+    errorBox.textContent = "مش قادر أمسح الحساب: " + (error.code || error.message);
+    errorBox.hidden = false;
+  }
+}
+
+$("filter").addEventListener("input", (event) => {
+  filterText = event.target.value || "";
+  renderRows();
+});
+
+$("refresh").addEventListener("click", loadUsers);
