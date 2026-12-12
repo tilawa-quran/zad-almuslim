@@ -64,27 +64,47 @@ $("google-signin").addEventListener("click", async () => {
 
 $("signout-denied").addEventListener("click", () => signOut(auth));
 
-$("copy-uid").addEventListener("click", async () => {
-  const uid = $("denied-uid").textContent || "";
-  if (!uid) return;
+function showAccountCode(uid, isAdmin) {
+  const card = $("code-card");
+  const value = $("code-value");
+  const status = $("code-status");
+  if (!uid) {
+    card.hidden = true;
+    return;
+  }
+  value.textContent = uid;
+  status.className = "pill " + (isAdmin ? "admin" : "notadmin");
+  status.textContent = isAdmin ? "أنت أدمن — اللوحة مفعّلة لك" : "أنت مش أدمن — ابعته للمسؤول عشان يضيفك";
+  card.hidden = false;
+}
+
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(uid);
-    $("copy-uid").textContent = "اتنسخ";
+    await navigator.clipboard.writeText(text);
+    return true;
   } catch (error) {
-    // Older browsers: select the text so the user can copy it by hand.
+    // Older browsers: select the text so it can be copied by hand.
     const range = document.createRange();
-    range.selectNodeContents($("denied-uid"));
+    range.selectNodeContents($("code-value"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    $("copy-uid").textContent = "حدد وانسخ";
+    return false;
   }
+}
+
+$("copy-code").addEventListener("click", async () => {
+  const uid = $("code-value").textContent || "";
+  if (!uid) return;
+  const copied = await copyText(uid);
+  $("copy-code").textContent = copied ? "اتنسخ" : "حدد وانسخ";
 });
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     adminDoc = null;
     $("who").textContent = "";
+    showAccountCode(null, false);
     show("gate");
     return;
   }
@@ -93,7 +113,7 @@ onAuthStateChanged(auth, async (user) => {
     const snapshot = await getDoc(doc(db, "admins", user.uid));
     if (!snapshot.exists()) {
       adminDoc = null;
-      $("denied-uid").textContent = user.uid;
+      showAccountCode(user.uid, false);
       show("denied");
       return;
     }
@@ -107,11 +127,12 @@ onAuthStateChanged(auth, async (user) => {
         // nothing to do: the dashboard simply shows no highlighted row
       }
     }
+    showAccountCode(user.uid, true);
     show("dash");
     await loadUsers();
   } catch (error) {
     adminDoc = null;
-    $("denied-uid").textContent = user.uid;
+    showAccountCode(user.uid, false);
     show("denied");
   }
 });
