@@ -1,8 +1,8 @@
 {
-  "versionCode": 30,
-  "versionName": "2.9.1",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.1/zad-almuslim-2.9.1.apk",
-  "sha256": "eba1158e6959e764d90f267aa52ea6015151274dc49b5c7bed6a2de38ea45be4",
+  "versionCode": 31,
+  "versionName": "2.9.2",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.2/zad-almuslim-2.9.2.apk",
+  "sha256": "600f68107cd279da6cb1fc4a5232aaae0beef8333153194d3d92bfd10fb1dcbb",
   "sizeBytes": 92212602,
-  "notes": "التحديث بقى يجي لوحده: فحص عند الفتح، تحميل تلقائي، وإشعار تثبيت بضغطة واحدة. وزاد «تحقق من التحديث» في الإعدادات."
+  "notes": "إصلاح خروج التطبيق بعد الفتح: خطأ تهيئة الإعلانات اتصلح، وأي خطأ في الفتح بيظهر على الشاشة."
 }
