@@ -23,6 +23,7 @@ const dash = $("dash");
 
 let adminDoc = null;   // { uid, username }
 let users = [];
+let usersLoaded = false;
 let filterText = "";
 
 const GENDER_LABEL = { male: "ذكر", female: "أنثى" };
@@ -175,6 +176,7 @@ async function loadUsers() {
   try {
     const snapshot = await getDocs(collection(db, "users"));
     users = snapshot.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    usersLoaded = true;
     renderStats();
     renderRows();
   } catch (error) {
@@ -217,13 +219,16 @@ function renderRows() {
       String(user.todayProgress ?? 0),
       fmtDate(user.lastSeen),
     ];
-    for (const value of cells) {
+    const HEAD = ["اسم المستخدم", "الاسم", "النوع", "الأفاتار", "المستوى", "مهام خلّصها", "تقدم النهاردة", "آخر ظهور"];
+    cells.forEach((value, index) => {
       const td = document.createElement("td");
       td.textContent = value;
+      td.dataset.label = HEAD[index];
       tr.appendChild(td);
-    }
+    });
 
     const stateTd = document.createElement("td");
+    stateTd.dataset.label = "الحالة";
     const pill = document.createElement("span");
     if (user.banned === true) {
       pill.className = "pill banned";
@@ -453,11 +458,23 @@ if (sendButton) sendButton.addEventListener("click", sendMessage);
 // An admin can hand the role to another account by pasting its uid. The rules allow only an
 // existing admin to create the document, so this box cannot be used by anyone else.
 
+// A uid on its own says nothing, and the email written into admins/{uid} when the role was handed
+// out can go stale. The profile in users/{uid} is the live record, so the list is built from it.
+function identityFor(uid) {
+  const found = users.find((entry) => entry.uid === uid);
+  if (!found) return null;
+  const bits = [];
+  if (found.username) bits.push("@" + found.username);
+  if (found.displayName) bits.push(found.displayName);
+  return bits.length ? bits.join(" · ") : null;
+}
+
 async function loadAdmins() {
   const list = $("admins-list");
   if (!list) return;
   list.textContent = "";
   try {
+    if (!usersLoaded) await loadUsers();
     const snapshot = await getDocs(collection(db, "admins"));
     if (snapshot.empty) {
       const li = document.createElement("li");
@@ -472,14 +489,14 @@ async function loadAdmins() {
       code.dir = "ltr";
       code.textContent = entry.id;
       li.appendChild(code);
-      const data = entry.data() || {};
       const note = document.createElement("span");
       note.className = "muted small";
       const bits = [];
-      if (data.username) bits.push("@" + data.username);
-      if (data.email) bits.push(data.email);
+      const identity = identityFor(entry.id);
+      if (identity) bits.push(identity);
+      else bits.push("مفيش بروفايل لسه في users");
       if (entry.id === ((auth.currentUser || {}).uid || "")) bits.push("(أنت)");
-      note.textContent = bits.length ? "  " + bits.join(" · ") : "";
+      note.textContent = "  " + bits.join(" · ");
       li.appendChild(note);
       list.appendChild(li);
     });
