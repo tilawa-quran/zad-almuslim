@@ -175,3 +175,10 @@ tr.me { background: #fbf6e4; }
   #users td:last-child .actions { width: 100%; }
   #users td:last-child .actions button { flex: 1; }
 }
+
+/* --- phone: keep the header from crowding when the account line is long --- */
+@media (max-width: 640px) {
+  .bar { flex-wrap: wrap; padding: 10px 14px; }
+  .bar .row.gap { gap: 8px; }
+  .who { font-size: 12px; }
+}
