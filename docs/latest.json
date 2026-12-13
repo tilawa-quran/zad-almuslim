@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "2.7.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.7.0/zad-almuslim-2.7.0.apk",
-  "sha256": "b7d20da8d259f387a2121521f0079423da5b8f920503d7e2ce7680cb7b56d847",
-  "sizeBytes": 89807144,
-  "notes": "الإعلانات بتتظبط من لوحة التحكم، والتطبيق بيحدّث نفسه لما تنزل نسخة أحدث."
+  "versionCode": 26,
+  "versionName": "2.8.0",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.0/zad-almuslim-2.8.0.apk",
+  "sha256": "52fbb7c4d72a6cd8304017314b47aac331b1889ebee7bce8e7fe006b585dce90",
+  "sizeBytes": 90826793,
+  "notes": "تصميم جديد أهدى، والسبحة بخمس خامات وأربع ألوان للمضفور، وثلاثة أشكال للعداد."
 }
