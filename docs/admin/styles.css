@@ -137,3 +137,7 @@ tr.me { background: #fbf6e4; }
 .compose button { align-self: flex-start; margin-top: 4px; }
 .pill.danger { background: #fdeceb; color: var(--danger); }
 .ok-text { color: var(--green); font-size: 13px; }
+
+.admin-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.admin-list li { font-size: 13px; padding: 6px 10px; background: #f7f5ee; border-radius: 8px; }
+.admin-list code { font-size: 12px; }
