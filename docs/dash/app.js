@@ -12,7 +12,7 @@ import {
   orderBy, query, serverTimestamp, setDoc, updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const BUILD = "20261213d";
+const BUILD = "20261213e";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -196,6 +196,16 @@ onAuthStateChanged(auth, async (user) => {
       return;
     }
     adminDoc = { uid: user.uid, ...snapshot.data() };
+    // The email written into an admins document by hand goes stale. Each admin records their own
+    // signed-in email here instead, so the list shows what the account itself reports.
+    if (user.email && adminDoc.email !== user.email) {
+      try {
+        await updateDoc(doc(db, "admins", user.uid), { email: user.email });
+        adminDoc.email = user.email;
+      } catch (error) {
+        // rules may not allow it yet: the list simply falls back to the uid
+      }
+    }
     // The admin's app account is optional: without a username the page still works.
     if (!adminDoc.username) {
       try {
@@ -272,6 +282,7 @@ function renderRows() {
       const td = document.createElement("td");
       td.textContent = value;
       td.dataset.label = HEAD[index];
+      if (index === 0) td.dir = "ltr";
       tr.appendChild(td);
     });
 
@@ -542,7 +553,8 @@ async function loadAdmins() {
       const bits = [];
       const identity = identityFor(entry.id);
       if (identity) bits.push(identity);
-      else bits.push("مفيش بروفايل لسه في users");
+      else if (entry.data().email) bits.push(entry.data().email);
+      else bits.push("مفيش برايفل ولا إيميل لسه");
       if (entry.id === ((auth.currentUser || {}).uid || "")) bits.push("(أنت)");
       note.textContent = "  " + bits.join(" · ");
       li.appendChild(note);
