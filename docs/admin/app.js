@@ -8,7 +8,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, onSnapshot,
-  orderBy, query, serverTimestamp, updateDoc,
+  orderBy, query, serverTimestamp, setDoc, updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp(firebaseConfig);
@@ -133,6 +133,7 @@ onAuthStateChanged(auth, async (user) => {
     await loadUsers();
     refreshTargets();
     watchMessages();
+    loadAdmins();
   } catch (error) {
     adminDoc = null;
     showAccountCode(user.uid, false);
@@ -418,3 +419,81 @@ async function sendMessage() {
 
 const sendButton = $("msg-send");
 if (sendButton) sendButton.addEventListener("click", sendMessage);
+
+
+// ------------------------------------------------------------------- admins
+// An admin can hand the role to another account by pasting its uid. The rules allow only an
+// existing admin to create the document, so this box cannot be used by anyone else.
+
+async function loadAdmins() {
+  const list = $("admins-list");
+  if (!list) return;
+  list.textContent = "";
+  try {
+    const snapshot = await getDocs(collection(db, "admins"));
+    if (snapshot.empty) {
+      const li = document.createElement("li");
+      li.className = "muted";
+      li.textContent = "مفيش أدمن مسجل.";
+      list.appendChild(li);
+      return;
+    }
+    snapshot.docs.forEach((entry) => {
+      const li = document.createElement("li");
+      const code = document.createElement("code");
+      code.dir = "ltr";
+      code.textContent = entry.id;
+      li.appendChild(code);
+      const data = entry.data() || {};
+      const note = document.createElement("span");
+      note.className = "muted small";
+      const bits = [];
+      if (data.username) bits.push("@" + data.username);
+      if (data.email) bits.push(data.email);
+      if (entry.id === ((auth.currentUser || {}).uid || "")) bits.push("(أنت)");
+      note.textContent = bits.length ? "  " + bits.join(" · ") : "";
+      li.appendChild(note);
+      list.appendChild(li);
+    });
+  } catch (error) {
+    const li = document.createElement("li");
+    li.className = "error";
+    li.textContent = "مش قادر أقرا قائمة الأدمن: " + (error.code || error.message);
+    list.appendChild(li);
+  }
+}
+
+async function addAdmin() {
+  const errorBox = $("admin-error");
+  const okBox = $("admin-ok");
+  errorBox.hidden = true;
+  okBox.hidden = true;
+  const uid = ($("admin-uid").value || "").trim();
+  if (!uid) {
+    errorBox.textContent = "الصق كود الحساب الأول.";
+    errorBox.hidden = false;
+    return;
+  }
+  const me = (auth.currentUser || {}).uid || "";
+  const button = $("admin-add");
+  button.disabled = true;
+  try {
+    await setDoc(doc(db, "admins", uid), {
+      admin: true,
+      addedBy: me,
+      addedAt: serverTimestamp(),
+    }, { merge: true });
+    $("admin-uid").value = "";
+    okBox.textContent = "اتضاف أدمن: " + uid;
+    okBox.hidden = false;
+    loadAdmins();
+  } catch (error) {
+    errorBox.textContent = "مش قادر أضيف الأدمن: " + (error.code || error.message);
+    errorBox.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+const addAdminButton = $("admin-add");
+if (addAdminButton) addAdminButton.addEventListener("click", addAdmin);
