@@ -141,3 +141,37 @@ tr.me { background: #fbf6e4; }
 .admin-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
 .admin-list li { font-size: 13px; padding: 6px 10px; background: #f7f5ee; border-radius: 8px; }
 .admin-list code { font-size: 12px; }
+
+/* --- phone: the users table stacks into cards instead of scrolling sideways --- */
+@media (max-width: 640px) {
+  #users-wrap { overflow-x: visible; }
+  #users { display: block; font-size: 14px; }
+  #users thead { display: none; }
+  #users tbody, #users tr, #users td { display: block; width: 100%; }
+  #users tr {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  #users td {
+    border: 0;
+    padding: 3px 0;
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+  #users td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    flex: 0 0 auto;
+  }
+  #users td:last-child { padding-top: 10px; }
+  #users td:last-child .actions { width: 100%; }
+  #users td:last-child .actions button { flex: 1; }
+}
