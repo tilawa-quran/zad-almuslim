@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "2.8.2",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.2/zad-almuslim-2.8.2.apk",
-  "sha256": "4e6ad486a1b91996aca83e87b73f4efbfb62d94be00dc1b2bc1079258c7f43cc",
-  "sizeBytes": 91304377,
-  "notes": "إصلاح نص لون المضفور: الاسم كامل مش مقطوع."
+  "versionCode": 29,
+  "versionName": "2.9.0",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.0/zad-almuslim-2.9.0.apk",
+  "sha256": "3d9793f45456c33b6a69a03a2189c5be75d421070c0f5c9075b16435e2ecf5b9",
+  "sizeBytes": 92212582,
+  "notes": "عداد رقمي جديد للسبحة بثمانية ألوان، مع شاشة بتعرض العد الحقيقي."
 }
