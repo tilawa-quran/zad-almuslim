@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "2.8.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.0/zad-almuslim-2.8.0.apk",
-  "sha256": "52fbb7c4d72a6cd8304017314b47aac331b1889ebee7bce8e7fe006b585dce90",
-  "sizeBytes": 90826793,
-  "notes": "تصميم جديد أهدى، والسبحة بخمس خامات وأربع ألوان للمضفور، وثلاثة أشكال للعداد."
+  "versionCode": 27,
+  "versionName": "2.8.1",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.1/zad-almuslim-2.8.1.apk",
+  "sha256": "ddc070b43a175487add451fa0b5ff4341454dfcea7143a6d2ecacdd2fbd8bf8b",
+  "sizeBytes": 91287993,
+  "notes": "إصلاحات السبحة المضفورة: ألوان بدوائر واضحة، وعلامة الخرزة الحالية على الخيط."
 }
