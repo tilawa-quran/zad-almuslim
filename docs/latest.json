@@ -1,6 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "2.6.1",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.6.1/zad-almuslim-2.6.1.apk",
-  "notes": "تسجيل الإشعارات من أول تشغيل، وإشعارات الإدارة، والأذان والقرآن والأذكار والأحاديث شغالين أوفلاين."
+  "versionCode": 25,
+  "versionName": "2.7.0",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.7.0/zad-almuslim-2.7.0.apk",
+  "sha256": "b7d20da8d259f387a2121521f0079423da5b8f920503d7e2ce7680cb7b56d847",
+  "sizeBytes": 89807144,
+  "notes": "الإعلانات بتتظبط من لوحة التحكم، والتطبيق بيحدّث نفسه لما تنزل نسخة أحدث."
 }
