@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>لوحة تحكم زاد المسلم</title>
-<link rel="stylesheet" href="styles.css?v=20261213c" />
+<link rel="stylesheet" href="styles.css?v=20261213d" />
 </head>
 <body>
 <header class="bar">
@@ -12,10 +12,15 @@
     <span class="dot"></span>
     <span>لوحة تحكم زاد المسلم</span>
   </div>
-  <div class="who" id="who"></div>
+  <div class="row gap">
+    <div class="who" id="who"></div>
+    <div class="who" id="build-tag" dir="ltr"></div>
+    <button id="hard-reload" class="ghost small-btn">تحديث الصفحة</button>
+  </div>
 </header>
 
 <main>
+  <p id="stale" class="error" hidden></p>
   <!-- كود الحساب: يظهر بعد الدخول بحساب جوجل، في حالة الأدمن وفي حالة عدم التصريح -->
   <section id="code-card" class="card code-card" hidden>
     <div class="row space">
@@ -136,6 +141,6 @@
   </section>
 </main>
 
-<script type="module" src="app.js?v=20261213c"></script>
+<script type="module" src="app.js?v=20261213d"></script>
 </body>
 </html>
