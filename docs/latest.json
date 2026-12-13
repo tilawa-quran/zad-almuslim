@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "2.8.1",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.1/zad-almuslim-2.8.1.apk",
-  "sha256": "ddc070b43a175487add451fa0b5ff4341454dfcea7143a6d2ecacdd2fbd8bf8b",
-  "sizeBytes": 91287993,
-  "notes": "إصلاحات السبحة المضفورة: ألوان بدوائر واضحة، وعلامة الخرزة الحالية على الخيط."
+  "versionCode": 28,
+  "versionName": "2.8.2",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.8.2/zad-almuslim-2.8.2.apk",
+  "sha256": "4e6ad486a1b91996aca83e87b73f4efbfb62d94be00dc1b2bc1079258c7f43cc",
+  "sizeBytes": 91304377,
+  "notes": "إصلاح نص لون المضفور: الاسم كامل مش مقطوع."
 }
