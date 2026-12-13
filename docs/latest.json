@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "2.9.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.0/zad-almuslim-2.9.0.apk",
-  "sha256": "3d9793f45456c33b6a69a03a2189c5be75d421070c0f5c9075b16435e2ecf5b9",
-  "sizeBytes": 92212582,
-  "notes": "عداد رقمي جديد للسبحة بثمانية ألوان، مع شاشة بتعرض العد الحقيقي."
+  "versionCode": 30,
+  "versionName": "2.9.1",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.1/zad-almuslim-2.9.1.apk",
+  "sha256": "eba1158e6959e764d90f267aa52ea6015151274dc49b5c7bed6a2de38ea45be4",
+  "sizeBytes": 92212602,
+  "notes": "التحديث بقى يجي لوحده: فحص عند الفتح، تحميل تلقائي، وإشعار تثبيت بضغطة واحدة. وزاد «تحقق من التحديث» في الإعدادات."
 }
