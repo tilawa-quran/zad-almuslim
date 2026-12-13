@@ -4,7 +4,8 @@
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
+  getAuth, GoogleAuthProvider, getRedirectResult, onAuthStateChanged, signInWithPopup,
+  signInWithRedirect, signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, onSnapshot,
@@ -51,16 +52,43 @@ function lastSeenMillis(value) {
   return 0;
 }
 
+// Phone browsers block the sign-in popup, which left the page sitting on the gate with nothing
+// after it. On a small screen the redirect flow is used instead, and it comes back here.
+const isPhoneBrowser = () =>
+  window.matchMedia("(max-width: 820px)").matches ||
+  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+
 $("google-signin").addEventListener("click", async () => {
   $("gate-error").hidden = true;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  if (isPhoneBrowser()) {
+    try {
+      await signInWithRedirect(auth, provider);
+    } catch (error) {
+      $("gate-error").textContent = "مش قادر أدخل بحساب جوجل: " + (error.code || error.message);
+      $("gate-error").hidden = false;
+    }
+    return;
+  }
   try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
     await signInWithPopup(auth, provider);
   } catch (error) {
+    // A blocked popup on desktop too: fall back to the redirect flow rather than dead-ending.
+    if (error && /popup/i.test(error.code || "")) {
+      await signInWithRedirect(auth, provider);
+      return;
+    }
     $("gate-error").textContent = "مش قادر أدخل بحساب جوجل: " + (error.code || error.message);
     $("gate-error").hidden = false;
   }
+});
+
+getRedirectResult(auth).catch((error) => {
+  const box = $("gate-error");
+  if (!box) return;
+  box.textContent = "مش قادر أدخل بحساب جوجل: " + (error.code || error.message);
+  box.hidden = false;
 });
 
 $("signout-denied").addEventListener("click", () => signOut(auth));
