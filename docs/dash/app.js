@@ -12,7 +12,7 @@ import {
   orderBy, query, serverTimestamp, setDoc, updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const BUILD = "20261213e";
+const BUILD = "20261213f";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -409,7 +409,7 @@ function renderMessages(rows) {
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 4;
+    td.colSpan = 5;
     td.className = "muted";
     td.textContent = "مفيش رسائل لسه.";
     tr.appendChild(td);
@@ -419,9 +419,16 @@ function renderMessages(rows) {
   rows.forEach((message) => {
     const tr = document.createElement("tr");
 
-    const timeTd = document.createElement("td");
-    timeTd.textContent = fmtDate(message.createdAt);
-    tr.appendChild(timeTd);
+    const wroteTd = document.createElement("td");
+    wroteTd.dataset.label = "كتبتها";
+    wroteTd.textContent = fmtDate(message.createdAt);
+    tr.appendChild(wroteTd);
+
+    // createdAt is when he pressed send; sentAt is when the notification actually left.
+    const sentTd = document.createElement("td");
+    sentTd.dataset.label = "اتبعتت";
+    sentTd.textContent = message.sentAt ? fmtDate(message.sentAt) : "—";
+    tr.appendChild(sentTd);
 
     const targetTd = document.createElement("td");
     targetTd.textContent = targetLabel(message);
@@ -461,7 +468,7 @@ function watchMessages() {
       body.textContent = "";
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 4;
+      td.colSpan = 5;
       td.className = "error";
       td.textContent = "مش قادر أقرا الرسائل: " + (error.code || error.message);
       tr.appendChild(td);
