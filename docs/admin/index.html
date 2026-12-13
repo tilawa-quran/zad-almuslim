@@ -90,6 +90,20 @@
     </div>
 
     <div class="card">
+      <h2>إضافة أدمن</h2>
+      <p class="muted small">الصق «كود حسابك» بتاع الشخص اللي عايز تديله صلاحية الأدمن. الكود بيظهر في الصفحة دي بعد ما يدخل بحساب جوجل.</p>
+      <div class="compose">
+        <label for="admin-uid">كود الحساب (uid)</label>
+        <input id="admin-uid" type="text" dir="ltr" maxlength="64" placeholder="K9j2AWcBiYRYbJh2JPFXoUap0Tb2" />
+        <button id="admin-add" class="primary">إضافة أدمن</button>
+        <p id="admin-error" class="error" hidden></p>
+        <p id="admin-ok" class="ok-text" hidden></p>
+      </div>
+      <h3>الأدمن الحاليين</h3>
+      <ul id="admins-list" class="admin-list"></ul>
+    </div>
+
+    <div class="card">
       <h2>إرسال إشعار</h2>
       <p class="muted small">الرسالة بتتسجل الأول في قاعدة البيانات وبعدين تتشحن للموبايل. الحالة بتظهر تحت أول ما تتبعت.</p>
       <div class="compose">
