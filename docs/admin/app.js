@@ -12,6 +12,8 @@ import {
   orderBy, query, serverTimestamp, setDoc, updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const BUILD = "20261213d";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -65,6 +67,7 @@ $("google-signin").addEventListener("click", async () => {
   provider.setCustomParameters({ prompt: "select_account" });
   if (isPhoneBrowser()) {
     try {
+      sessionStorage.setItem("auth-attempt", "1");
       await signInWithRedirect(auth, provider);
     } catch (error) {
       $("gate-error").textContent = "مش قادر أدخل بحساب جوجل: " + (error.code || error.message);
@@ -77,6 +80,7 @@ $("google-signin").addEventListener("click", async () => {
   } catch (error) {
     // A blocked popup on desktop too: fall back to the redirect flow rather than dead-ending.
     if (error && /popup/i.test(error.code || "")) {
+      sessionStorage.setItem("auth-attempt", "1");
       await signInWithRedirect(auth, provider);
       return;
     }
@@ -93,6 +97,39 @@ getRedirectResult(auth).catch((error) => {
 });
 
 $("signout-denied").addEventListener("click", () => signOut(auth));
+
+const buildTag = $("build-tag");
+if (buildTag) buildTag.textContent = "نسخة " + BUILD;
+
+const hardReload = $("hard-reload");
+if (hardReload) {
+  hardReload.addEventListener("click", () => {
+    location.replace(location.pathname + "?v=" + Date.now());
+  });
+}
+
+// A cached copy of app.js is the usual reason the dashboard looks out of date on a phone.
+// Compare what the server has with what is running, reload once, then say so plainly.
+(async () => {
+  try {
+    const res = await fetch("./app.js", { cache: "reload" });
+    const text = await res.text();
+    const found = text.match(/BUILD = "([^"]+)"/);
+    if (!found || found[1] === BUILD) return;
+    if (!sessionStorage.getItem("build-reload")) {
+      sessionStorage.setItem("build-reload", "1");
+      location.reload();
+      return;
+    }
+    const box = $("stale");
+    if (box) {
+      box.textContent = "الملفات اللي محمّلة عندك قديمة (" + BUILD + " والمتاح " + found[1] + "). اضغط «تحديث الصفحة».";
+      box.hidden = false;
+    }
+  } catch (error) {
+    // offline or blocked: nothing to compare against
+  }
+})();
 
 function showAccountCode(uid, isAdmin) {
   const card = $("code-card");
@@ -136,9 +173,20 @@ onAuthStateChanged(auth, async (user) => {
     $("who").textContent = "";
     showAccountCode(null, false);
     show("gate");
+    if (sessionStorage.getItem("auth-attempt")) {
+      setTimeout(() => {
+        if (auth.currentUser) return;
+        const box = $("gate-error");
+        if (!box) return;
+        box.textContent = "جوجل رجّع الصفحة من غير تسجيل دخول. اضغط «الدخول بحساب جوجل» تاني.";
+        box.hidden = false;
+      }, 6000);
+    }
     return;
   }
-  $("who").textContent = user.displayName || "";
+  sessionStorage.removeItem("auth-attempt");
+  const who = [user.displayName || "", user.email || ""].filter(Boolean).join(" · ");
+  $("who").textContent = who;
   try {
     const snapshot = await getDoc(doc(db, "admins", user.uid));
     if (!snapshot.exists()) {
