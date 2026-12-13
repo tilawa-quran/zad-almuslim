@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "2.6.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.6.0/zad-almuslim-2.6.0.apk",
-  "notes": "نسخة أخف ٢.٥ ميجا: صوت الأذان بجودة أوفر وأصغر. إشعارات الإدارة، والقرآن والأذكار والأحاديث والأذان شغالين أوفلاين."
+  "versionCode": 24,
+  "versionName": "2.6.1",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.6.1/zad-almuslim-2.6.1.apk",
+  "notes": "تسجيل الإشعارات من أول تشغيل، وإشعارات الإدارة، والأذان والقرآن والأذكار والأحاديث شغالين أوفلاين."
 }
