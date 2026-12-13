@@ -7,7 +7,7 @@
 <meta http-equiv="pragma" content="no-cache" />
 <meta http-equiv="expires" content="0" />
 <title>لوحة تحكم زاد المسلم</title>
-<link rel="stylesheet" href="build/20261213i/styles.css" />
+<link rel="stylesheet" href="build/20261213j/styles.css" />
 </head>
 <body>
 <header class="bar">
@@ -113,6 +113,31 @@
       </div>
       <p class="muted small">مفيش أي مفتاح إرسال في الصفحة دي. الصفحة بتسجل الطلب بس، والإرسال بيحصل من مكان آمن.</p>
     </div>
+    <div class="card" id="ads-card">
+      <h2>الإعلانات</h2>
+      <p class="muted small">لما المفتاح يكون مقفول التطبيق ما بيعرضش أي إعلان. الإعدادات دي بتتقرا من التطبيق أول ما يفتح، فالمفتاح وأرقام الوحدات بتشتغل من غير تحديث للتطبيق. أما رقم تطبيق AdMob فبيتثبت جوه التطبيق وقت البناء، وأي تغيير فيه محتاج بناء جديد.</p>
+      <div class="compose">
+        <label class="switch">
+          <input id="ads-enabled" type="checkbox" />
+          <span>تشغيل الإعلانات</span>
+        </label>
+        <label for="ads-app-id">رقم تطبيق AdMob (App ID)</label>
+        <input id="ads-app-id" type="text" dir="ltr" placeholder="ca-app-pub-0000000000000000~0000000000000000" />
+        <label for="ads-banner">رقم وحدة البانر (Banner unit)</label>
+        <input id="ads-banner" type="text" dir="ltr" placeholder="ca-app-pub-0000000000000000/0000000000" />
+        <label for="ads-inter">رقم وحدة الإعلان البيني (Interstitial unit)</label>
+        <input id="ads-inter" type="text" dir="ltr" placeholder="ca-app-pub-0000000000000000/0000000000" />
+        <label for="ads-link">لينك اختياري</label>
+        <input id="ads-link" type="text" dir="ltr" placeholder="https://" />
+        <div class="row gap">
+          <button id="ads-save" class="primary">حفظ إعدادات الإعلانات</button>
+          <button id="ads-test" class="ghost">استخدم أرقام جوجل التجريبية</button>
+        </div>
+        <p id="ads-error" class="error" hidden></p>
+        <p id="ads-ok" class="ok-text" hidden></p>
+      </div>
+    </div>
+
     <div class="card">
       <div class="row space">
         <h2>المستخدمون</h2>
@@ -147,6 +172,6 @@
   </section>
 </main>
 
-<script type="module" src="build/20261213i/app.js"></script>
+<script type="module" src="build/20261213j/app.js"></script>
 </body>
 </html>
