@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="0" />
+<title>لوحة تحكم زاد المسلم</title>
+<link rel="stylesheet" href="styles.css?v=20261213d" />
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>لوحة تحكم زاد المسلم</span>
+  </div>
+  <div class="row gap">
+    <div class="who" id="who"></div>
+    <div class="who" id="build-tag" dir="ltr"></div>
+    <button id="hard-reload" class="ghost small-btn">تحديث الصفحة</button>
+  </div>
+</header>
+
+<main>
+  <p id="stale" class="error" hidden></p>
+  <!-- كود الحساب: يظهر بعد الدخول بحساب جوجل، في حالة الأدمن وفي حالة عدم التصريح -->
+  <section id="code-card" class="card code-card" hidden>
+    <div class="row space">
+      <div>
+        <div class="muted">كود حسابك (ابعته للمسؤول عشان يفعّل لوحة التحكم)</div>
+        <div id="code-status" class="pill hidden-profile">—</div>
+      </div>
+      <button id="copy-code" class="primary">انسخ الكود</button>
+    </div>
+    <div id="code-value" class="code-value" dir="ltr"></div>
+    <p class="muted small">اضغط مطوّل على الكود أو اضغط «انسخ الكود» ثم ابعته.</p>
+  </section>
+
+  <!-- 1) تسجيل الدخول -->
+  <section id="gate" class="card center">
+    <h1>الدخول للوحة التحكم</h1>
+    <p class="muted">الدخول بحساب جوجل بس. مفيش كلمة سر هنا.</p>
+    <button id="google-signin" class="primary">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.8l7.8 6.1C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.8c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.7-10.3 6.7-17.5z"/><path fill="#FBBC05" d="M10.4 28.1a14.6 14.6 0 0 1 0-8.2l-7.8-6.1a24 24 0 0 0 0 20.4l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.4-2 15.2-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.6 2.4-6.4 0-11.7-3.9-13.6-9.3l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
+      <span>الدخول بحساب جوجل</span>
+    </button>
+    <p id="gate-error" class="error" hidden></p>
+  </section>
+
+  <!-- 2) مش مصرح -->
+  <section id="denied" class="card center" hidden>
+    <h1>مش مصرح</h1>
+    <p class="muted">الحساب اللي دخلت بيه مش من ضمن إدارة التطبيق.</p>
+    <p class="muted small">كودك ظاهر فوق في الصندوق الكبير — ابعته للمسؤول عشان يضيفك.</p>
+    <p class="muted small">لو المفروض إنك أدمن، ابعت المعرّف ده للمسؤول عشان يضيفه من الكونسول.</p>
+    <button id="signout-denied" class="ghost">خروج</button>
+  </section>
+
+  <!-- 3) اللوحة -->
+  <section id="dash" hidden>
+    <div class="stats">
+      <div class="stat"><span class="label">كل المستخدمين</span><span class="value" id="stat-users">—</span></div>
+      <div class="stat"><span class="label">نشطين في آخر ٧ أيام</span><span class="value" id="stat-active">—</span></div>
+      <div class="stat"><span class="label">محظورين</span><span class="value" id="stat-banned">—</span></div>
+      <div class="stat"><span class="label">ظاهرين في البحث</span><span class="value" id="stat-public">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>إضافة أدمن</h2>
+      <p class="muted small">الصق «كود حسابك» بتاع الشخص اللي عايز تديله صلاحية الأدمن. الكود بيظهر في الصفحة دي بعد ما يدخل بحساب جوجل.</p>
+      <div class="compose">
+        <label for="admin-uid">كود الحساب (uid)</label>
+        <input id="admin-uid" type="text" dir="ltr" maxlength="64" placeholder="الصق كود الحساب هنا" />
+        <button id="admin-add" class="primary">إضافة أدمن</button>
+        <p id="admin-error" class="error" hidden></p>
+        <p id="admin-ok" class="ok-text" hidden></p>
+      </div>
+      <h3>الأدمن الحاليين</h3>
+      <ul id="admins-list" class="admin-list"></ul>
+    </div>
+
+    <div class="card">
+      <h2>إرسال إشعار</h2>
+      <p class="muted small">الرسالة بتتسجل الأول في قاعدة البيانات وبعدين تتشحن للموبايل. الحالة بتظهر تحت أول ما تتبعت.</p>
+      <div class="compose">
+        <label for="msg-target">المستلم</label>
+        <select id="msg-target">
+          <option value="all">كل المستخدمين</option>
+        </select>
+        <label for="msg-title">العنوان</label>
+        <input id="msg-title" type="text" maxlength="60" placeholder="مثال: تحديث جديد للتطبيق" />
+        <label for="msg-body">نص الرسالة</label>
+        <textarea id="msg-body" rows="3" maxlength="300" placeholder="اكتب الرسالة اللي هتوصل على الموبايل"></textarea>
+        <button id="msg-send" class="primary">إرسال الإشعار</button>
+        <p id="msg-error" class="error" hidden></p>
+        <p id="msg-ok" class="ok-text" hidden></p>
+      </div>
+      <h3>الرسائل المرسلة</h3>
+      <table id="messages">
+        <thead>
+          <tr>
+            <th>الوقت</th>
+            <th>المستلم</th>
+            <th>العنوان</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="messages-body"></tbody>
+      </table>
+      <p class="muted small">مفيش أي مفتاح إرسال في الصفحة دي. الصفحة بتسجل الطلب بس، والإرسال بيحصل من مكان آمن.</p>
+    </div>
+    <div class="card">
+      <div class="row space">
+        <h2>المستخدمون</h2>
+        <div class="row gap">
+          <input id="filter" type="search" placeholder="دوّر باسم المستخدم أو الاسم" />
+          <button id="refresh" class="ghost">تحديث</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="users-wrap">
+        <table id="users">
+          <thead>
+            <tr>
+              <th>اسم المستخدم</th>
+              <th>الاسم</th>
+              <th>النوع</th>
+              <th>الأفاتار</th>
+              <th>المستوى</th>
+              <th>مهام خلّصها</th>
+              <th>تقدم النهاردة</th>
+              <th>آخر ظهور</th>
+              <th>الحالة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+      <p id="dash-error" class="error" hidden></p>
+      <p class="muted small">مفيش أي إيميل أو بيانات شخصية معروضة هنا — الاسم واسم المستخدم والنوع والتقدم بس.</p>
+    </div>
+
+  </section>
+</main>
+
+<script type="module" src="app.js?v=20261213d"></script>
+</body>
+</html>
