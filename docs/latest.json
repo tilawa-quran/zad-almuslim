@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "3.0.0",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.0/zad-almuslim-3.0.0.apk",
-  "sha256": "3144bc359b8575beba7b783cc53cebaea777cd634c071640dc6633d32548864c",
-  "sizeBytes": 117117354,
-  "notes": "الواجهة الجديدة: الرئيسية وأوقات الصلاة والأذكار، تحديث داخل التطبيق بتثبيت بتكة واحدة، وقسم القرآن (فهرس السور والأجزاء والأحزاب والصفحات، آخر موضع، علامات ومفضلة، خطط ختمة، نسخ ومشاركة، وضع ليلي وحجم خط)."
+  "versionCode": 33,
+  "versionName": "3.0.1",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.1/zad-almuslim-3.0.1.apk",
+  "sha256": "b8d9c5386dc76686733fa4e9f01d21451550389cad9864730cf04b55828c88ac",
+  "sizeBytes": 117117358,
+  "notes": "أيقونة «الختمة» بقت مصحف بشريط ذهبي بدل تكرار أيقونة أوقات الصلاة. الواجهة الجديدة وأوقات الصلاة والأذكار والتحديث داخل التطبيق وقسم القرآن كامل من 3.0.0."
 }
