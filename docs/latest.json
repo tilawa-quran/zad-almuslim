@@ -1,8 +1,8 @@
 {
-  "versionCode": 31,
-  "versionName": "2.9.2",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v2.9.2/zad-almuslim-2.9.2.apk",
-  "sha256": "600f68107cd279da6cb1fc4a5232aaae0beef8333153194d3d92bfd10fb1dcbb",
-  "sizeBytes": 92212602,
-  "notes": "إصلاح خروج التطبيق بعد الفتح: خطأ تهيئة الإعلانات اتصلح، وأي خطأ في الفتح بيظهر على الشاشة."
+  "versionCode": 32,
+  "versionName": "3.0.0",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.0/zad-almuslim-3.0.0.apk",
+  "sha256": "3144bc359b8575beba7b783cc53cebaea777cd634c071640dc6633d32548864c",
+  "sizeBytes": 117117354,
+  "notes": "الواجهة الجديدة: الرئيسية وأوقات الصلاة والأذكار، تحديث داخل التطبيق بتثبيت بتكة واحدة، وقسم القرآن (فهرس السور والأجزاء والأحزاب والصفحات، آخر موضع، علامات ومفضلة، خطط ختمة، نسخ ومشاركة، وضع ليلي وحجم خط)."
 }
