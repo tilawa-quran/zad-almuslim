@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "3.0.1",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.1/zad-almuslim-3.0.1.apk",
-  "sha256": "b8d9c5386dc76686733fa4e9f01d21451550389cad9864730cf04b55828c88ac",
-  "sizeBytes": 117117358,
-  "notes": "أيقونة «الختمة» بقت مصحف بشريط ذهبي بدل تكرار أيقونة أوقات الصلاة. الواجهة الجديدة وأوقات الصلاة والأذكار والتحديث داخل التطبيق وقسم القرآن كامل من 3.0.0."
+  "versionCode": 34,
+  "versionName": "3.0.2",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.2/zad-almuslim-3.0.2.apk",
+  "sha256": "53029fe9868046f34a550efaddb5c6b4b4ba3b4d517af9a6b0d600345b23d673",
+  "sizeBytes": 117117354,
+  "notes": "كتالوج الكتب بيتقرأ من مسار الريبو الخام أولًا مع Pages كاحتياطي، وأي رد فاضي بيتعامل كفشل — إصلاح لعطل نشر كان بيرجّع catalog.json بحجم صفر."
 }
