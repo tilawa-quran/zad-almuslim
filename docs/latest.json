@@ -1,8 +1,8 @@
 {
-  "versionCode": 34,
-  "versionName": "3.0.2",
-  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.2/zad-almuslim-3.0.2.apk",
-  "sha256": "53029fe9868046f34a550efaddb5c6b4b4ba3b4d517af9a6b0d600345b23d673",
-  "sizeBytes": 117117354,
-  "notes": "كتالوج الكتب بيتقرأ من مسار الريبو الخام أولًا مع Pages كاحتياطي، وأي رد فاضي بيتعامل كفشل — إصلاح لعطل نشر كان بيرجّع catalog.json بحجم صفر."
+  "versionCode": 35,
+  "versionName": "3.0.3",
+  "apkUrl": "https://github.com/tilawa-quran/zad-almuslim/releases/download/v3.0.3/zad-almuslim-3.0.3.apk",
+  "sha256": "968fbd41f27b8239487a8eb92d3a12f10dada7a24b96edce2a4fdee0ef96a428",
+  "sizeBytes": 91791475,
+  "notes": "إصلاح تنزيل التحديث: على أندرويد ١٤ كان التنزيل بيفشل في أول لحظة من غير أي رسالة، ودلوقتي اتصحّح. ولو التنزيل وقف لأي سبب بيظهر سببه بوضوح مع زرار «افتح رابط التحميل في المتصفح». كمان حجم النسخة أصغر بحوالي ٢٥ ميجا."
 }
